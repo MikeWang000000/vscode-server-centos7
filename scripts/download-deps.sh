@@ -12,7 +12,7 @@ download_dep () {
     tarname=$1; url=$2; hashsum=$3
 
     if [ ! -e "$tarname" ]; then
-        curl -fo "$tarname.downloading" "$url"
+        curl --retry 30 -fo "$tarname.downloading" "$url"
         mv "$tarname.downloading" "$tarname"
     fi
     echo "$hashsum *$tarname" | sha256sum -c
